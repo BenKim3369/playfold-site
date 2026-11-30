@@ -1,8 +1,8 @@
 import { DurableObject } from 'cloudflare:workers';
 
 const ORIGIN = 'https://play-fold.net';
-const SOURCES = new Set(['instagram_paid_rank_v3', 'instagram_organic', 'facebook_organic', 'direct', 'other']);
-const CTAS = new Set(['hero_us', 'hero_gb', 'bottom_us', 'bottom_gb']);
+const SOURCES = new Set(['instagram_paid_rank_v3', 'instagram_organic', 'facebook_organic', 'direct', 'other', 'ja_instagram_paid_reel_v1', 'ja_instagram_organic', 'ja_facebook_organic', 'ja_direct', 'ja_other']);
+const CTAS = new Set(['hero_us', 'hero_gb', 'bottom_us', 'bottom_gb', 'hero_jp', 'bottom_jp']);
 const MAX_BYTES = 512;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 function authorized(request, secret) {
@@ -72,6 +72,13 @@ export class LandingMetrics extends DurableObject {
     this.window=0; this.requests=0; this.cleanedDay='';
     this.sql.exec(`CREATE TABLE IF NOT EXISTS page_events(day TEXT NOT NULL, qa INTEGER NOT NULL, page TEXT NOT NULL, source TEXT NOT NULL, clicked INTEGER NOT NULL DEFAULT 0, hero_us INTEGER NOT NULL DEFAULT 0, hero_gb INTEGER NOT NULL DEFAULT 0, bottom_us INTEGER NOT NULL DEFAULT 0, bottom_gb INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day,qa,page))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS daily(day TEXT NOT NULL, qa INTEGER NOT NULL, source TEXT NOT NULL, visits INTEGER NOT NULL DEFAULT 0, clicked_visits INTEGER NOT NULL DEFAULT 0, hero_us INTEGER NOT NULL DEFAULT 0, hero_gb INTEGER NOT NULL DEFAULT 0, bottom_us INTEGER NOT NULL DEFAULT 0, bottom_gb INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day,qa,source))`);
+    // Add only fixed CTA columns; keep the existing object and all EN/UK rows.
+    for (const table of ['page_events', 'daily']) {
+      const columns = new Set(this.sql.exec(`PRAGMA table_info(${table})`).toArray().map(column => column.name));
+      for (const cta of ['hero_jp', 'bottom_jp']) {
+        if (!columns.has(cta)) this.sql.exec(`ALTER TABLE ${table} ADD COLUMN ${cta} INTEGER NOT NULL DEFAULT 0`);
+      }
+    }
   }
   async record(input) {
     const minute = Math.floor(Date.now()/60000);
@@ -107,7 +114,7 @@ export class LandingMetrics extends DurableObject {
   }
   report({from,to,qa}) {
     const rows=this.sql.exec('SELECT * FROM daily WHERE day>=? AND day<=? AND qa=? ORDER BY day,source',from,to,qa).toArray();
-    const total={visits:0,clicked_visits:0,hero_us:0,hero_gb:0,bottom_us:0,bottom_gb:0};
+    const total={visits:0,clicked_visits:0,hero_us:0,hero_gb:0,bottom_us:0,bottom_gb:0,hero_jp:0,bottom_jp:0};
     for (const row of rows) for (const key of Object.keys(total)) total[key]+=row[key];
     const rate=total.visits ? total.clicked_visits/total.visits : null;
     return {version:1,from,to,timezone:'UTC',qa:Boolean(qa),totals:{...total,click_through_rate:rate},rows,definition:'visits = page loads observed through a visit or click event, counted once per page load per UTC day; clicked_visits = those page loads with at least one App Store click; CTA counts deduplicate each button per page load per UTC day. Not unique people, App Store arrivals, purchases, or installs.'};

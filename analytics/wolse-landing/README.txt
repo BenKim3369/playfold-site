@@ -1,7 +1,7 @@
-Seoul Rent Escape EN landing measurement
+Seoul Rent Escape EN + JA landing measurement
 
-Source: this directory and wolse-escape/en/metrics.js. No Korean page changes.
-Worker: wolse-landing-metrics, new isolated SQLite Durable Object LandingMetrics.
+Source: this directory, wolse-escape/en/metrics.js, and wolse-escape/ja/metrics.js. No Korean page changes.
+Worker: wolse-landing-metrics, existing isolated SQLite Durable Object LandingMetrics.
 Origin: https://play-fold.net. Only POST /collect and GET /health are public.
 GET /report requires a 256-bit bearer secret, kept outside the repository.
 
@@ -32,3 +32,13 @@ https://developers.cloudflare.com/workers/platform/pricing/
 https://developers.cloudflare.com/durable-objects/platform/pricing/
 https://developers.cloudflare.com/durable-objects/get-started/
 Workers Free and SQLite Durable Objects Free stop at free tier limits instead of billing overage. Deployment requires confirmation of this account's Free plan; do not upgrade to a paid plan.
+
+Japanese landing extension (local preparation, 29 November 2026):
+- JA client: wolse-escape/ja/metrics.js; EN client is unchanged.
+- JA source labels all begin ja_; reports totals combine EN + JA. Filter rows by source prefix ja_ for JA-only totals; original labels remain EN-only for new client events.
+- Exact JA paid mapping: utm_source=instagram, utm_medium=paid_social, utm_campaign=wolse_jp_20261129, utm_content=ja_reel_v1 -> ja_instagram_paid_reel_v1.
+- Unknown JA UTM combinations -> ja_other; otherwise ja_direct / ja_instagram_organic / ja_facebook_organic / ja_other. No raw query/referrer is sent.
+- hero_jp / bottom_jp use the same per-page/day deduplication as EN/UK buttons.
+- Keep METRICS binding, LandingMetrics class, and object name wolse-en-v1 unchanged. Constructor adds missing JP columns with zero defaults; rerunning or partial prior migration preserves existing rows.
+- Deploy the reviewed worker before the JA client. No remote deployment, campaign budget change, or ad publication is performed by this local preparation. JA publication remains gated on 1.9.6 approval.
+- This change cannot retrospectively identify JA traffic previously reported under EN source labels. Source and CTA labels remain anonymous client claims, not verified attribution.

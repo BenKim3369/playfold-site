@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f3e9">
+  <title>家賃脱出記 | PLAYFOLD</title>
+  <meta name="description" content="ソウルで無職。家賃は待ってくれない。窓のない5平米の考試院から、副業で稼いでマイホームを目指すiPhone向け放置ゲーム。">
+  <meta property="og:title" content="家賃脱出記 | PLAYFOLD">
+  <meta property="og:description" content="ソウルで無職。家賃は待ってくれない。残高3,000円、5平米の部屋からの再出発。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://play-fold.net/wolse-escape/ja/assets/goshiwon-jpy.jpg">
+  <link rel="alternate" hreflang="ko" href="https://play-fold.net/wolse-escape/">
+  <link rel="alternate" hreflang="en" href="https://play-fold.net/wolse-escape/en/">
+  <style>
+    :root {
+      --ink: #172821;
+      --paper: #f6f3e9;
+      --muted: #46584d;
+      --line: #c9c9b8;
+      --yellow: #f9cd44;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-break: strict;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #2679ba; outline-offset: 5px; }
+    .wrap { width: min(calc(100% - 64px), 1080px); margin-inline: auto; }
+    .mast, .foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .mast { padding-block: 22px; border-bottom: 1px solid var(--ink); }
+    .brand { display: inline-flex; min-height: 32px; align-items: center; }
+    .brand img { display: block; width: 128px; height: auto; }
+    .language { font-size: .875rem; }
+    .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 72px; align-items: center; padding-block: 56px; }
+    .chart-rank { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0 0 20px; padding: 12px 16px; border-radius: 6px; background: var(--yellow); }
+    .chart-rank strong { font-size: 1.125rem; line-height: 1.3; }
+    .chart-rank a { font-size: .875rem; line-height: 1.4; }
+    .genre { color: var(--muted); font-size: .875rem; font-weight: 700; margin: 0 0 18px; }
+    h1 { font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -.05em; margin: 0 0 24px; }
+    .lead { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 700; line-height: 1.3; margin: 0 0 14px; max-width: 24ch; }
+    .description { color: var(--muted); font-size: 1.0625rem; margin: 0; max-width: 46ch; }
+    .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .store {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 12px 18px;
+      background: var(--ink);
+      color: white;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .store:hover { background: #2c4538; }
+    .store.secondary { background: transparent; color: var(--ink); }
+    .store.secondary:hover { background: #e8e8d9; }
+    .purchase { font-size: .875rem; margin: 16px 0 0; }
+    .price-date { color: var(--muted); font-size: .8125rem; margin: 5px 0 0; }
+    figure { margin: 0; min-width: 0; }
+    .hero-screen { width: min(100%, 320px); justify-self: center; }
+    .screen { display: block; width: 100%; height: auto; border-radius: 8px; }
+    figcaption { color: var(--muted); font-size: .875rem; margin-top: 8px; }
+    .gameplay { border-top: 1px solid var(--ink); padding-block: 34px 48px; }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 28px; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .feature { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: start; }
+    h3 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 10px; }
+    .feature p { color: var(--muted); font-size: 1rem; margin: 0; }
+    .game-note { margin: 28px 0 0; color: var(--muted); font-size: .875rem; }
+    .start { border-top: 1px solid var(--ink); padding-block: 36px 48px; }
+    .start h2 { margin-bottom: 12px; }
+    .start p { color: var(--muted); margin: 0; }
+    .foot { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var(--muted); font-size: .875rem; }
+    @media (max-width: 900px) {
+      .hero { gap: 32px; }
+      .features { gap: 28px; }
+      .feature { grid-template-columns: 1fr; }
+      .feature figure { width: min(100%, 250px); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 40px); }
+      .mast { padding-block: 16px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 36px; }
+      h1 { font-size: clamp(3.25rem, 13vw, 4.75rem); }
+      .stores { flex-direction: column; margin-top: 22px; }
+      .store { width: 100%; }
+      .hero-screen { width: min(100%, 290px); }
+      .features { grid-template-columns: 1fr; gap: 32px; }
+      .feature { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 18px; }
+      .foot { flex-wrap: wrap; }
+    }
+  </style>
+  <script src="metrics.js" defer></script>
+</head>
+<body>
+  <header class="wrap mast">
+    <a class="brand" href="https://play-fold.net/"><img src="../assets/playfold-logo.webp" width="900" height="165" alt="PLAYFOLD"></a>
+    <a class="language" href="https://play-fold.net/wolse-escape/en/" lang="en">English</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="game-title">
+      <div>
+        <p class="chart-rank"><strong>韓国App Store 有料アプリ1位</strong><a href="https://itunes.apple.com/kr/rss/toppaidapplications/limit=100/json">App Store 有料ランキング</a></p>
+        <p class="genre">iPhone向け放置ゲーム</p>
+        <h1 id="game-title">家賃<br>脱出記</h1>
+        <p class="lead">ソウルで無職。<br>家賃は待ってくれない。</p>
+        <p class="description">主人公は仕事を辞めた韓国の若者。スタートは窓のない5平米の考試院（コシウォン）、口座残高は3,000円。タップで副業をこなし、家賃を払い、一部屋ずつ上を目指します。</p>
+        <div class="stores" aria-label="App Store">
+          <a class="store" data-store-cta="hero_jp" href="https://apps.apple.com/jp/app/id6832831433">App Storeで入手 · ¥50</a>
+        </div>
+        <p class="price-date">価格は2026年11月29日時点。最終価格はApp Storeでご確認ください。</p>
+      </div>
+      <figure class="hero-screen">
+        <img class="screen" src="assets/goshiwon-jpy.jpg" width="1080" height="1920" alt="日本語のゲーム画面。狭い考試院の部屋、バズ副業ボタン、家賃と副業の一覧。">
+        <figcaption>ソウルの小さな賃貸部屋、考試院からスタート。</figcaption>
+      </figure>
+    </section>
+    <section class="gameplay" aria-labelledby="play-title">
+      <h2 id="play-title">稼いで、家賃を払って、上を目指す。</h2>
+      <div class="features">
+        <article class="feature">
+          <figure><img class="screen" src="assets/tworoom-jpy.jpg" width="1080" height="1920" alt="日本語のゲーム画面。ツールームの部屋と増えていく副業の一覧。" loading="lazy"></figure>
+          <div><h3>副業を育てる</h3><p>ポイ活から夜勤、配達まで。次の家賃の分を残しながら、収入を増やしていきます。</p></div>
+        </article>
+        <article class="feature">
+          <figure><img class="screen" src="assets/moon-jpy.jpg" width="1080" height="1920" alt="日本語のゲーム画面。月面基地のペントハウスと円で表示される収入。" loading="lazy"></figure>
+          <div><h3>マイホームを目指す</h3><p>考試院から少しずつ広い家へ。アプリを開いている5分がゲームの中の1か月です。毎週月曜はオークションリーグで全国勝負。</p></div>
+        </article>
+      </div>
+      <p class="game-note">日本語・英語・韓国語で遊べます。日本語ではゲーム内のお金が円で表示されます。画像は実際の日本語版のゲーム画面です。</p>
+    </section>
+    <section class="start" aria-labelledby="start-title">
+      <h2 id="start-title">家賃1回ずつの、新しいスタート。</h2>
+      <p>ソウルの小さな部屋から。副業でどこまで行けるか試してみてください。</p>
+      <div class="stores" aria-label="App Store">
+        <a class="store" data-store-cta="bottom_jp" href="https://apps.apple.com/jp/app/id6832831433">App Storeで入手 · ¥50</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>© 2026 PLAYFOLD</span><a href="../en/privacy.html">Website privacy</a><a href="https://play-fold.net/privacy.html">Game privacy policy</a></footer>
+</body>
+</html>
