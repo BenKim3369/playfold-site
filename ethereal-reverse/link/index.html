@@ -1,0 +1,99 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에테리얼 리버스 계정 연동</title><style>
+:root{--fg:#222;--bg:#fff;--line:#ccc;--dim:#666;--ok:#1d7a3a;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#141414;--line:#444;--dim:#aaa;--ok:#5fcf86;--bad:#ff8a80}}
+body{max-width:480px;margin:0 auto;padding:32px 16px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;color:var(--fg);background:var(--bg)}
+h1{font-size:1.4em}p.note{color:var(--dim);font-size:.92em}
+button{display:block;margin-top:14px;width:100%;font-size:1.1em;padding:13px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+#apple{background:#000;color:#fff;border-color:#000}#google{background:#fff;color:#222}
+@media (prefers-color-scheme:dark){#apple{background:#fff;color:#000;border-color:#fff}}
+button:disabled{opacity:.5}#msg{margin-top:20px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+#what{font-weight:600;font-size:1.1em}.warn{color:var(--bad);font-size:.92em}
+label{display:block;margin-top:14px}input{width:100%;box-sizing:border-box;font-size:1.3em;letter-spacing:.3em;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+</style></head><body>
+<h1 id="title">계정 연동</h1>
+<p class="note" id="lead">로그인하면 이 계정에 게임 진행이 묶여요. 폰을 바꿔도 같은 계정으로 불러올 수 있어요.</p>
+<div id="who" hidden>
+<p id="what"></p>
+<p class="warn">내 게임의 상점 → 계정에 보이는 플레이어 번호와 같은지 꼭 확인해 주세요. 다른 사람이 보내 준 링크라면 여기서 멈춰 주세요. 진행을 빼앗길 수 있어요.</p>
+<label for="code">게임 화면에 나온 확인 코드 6자리</label>
+<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+</div>
+<div id="btns" hidden><button id="apple">Apple로 계속</button><button id="google">Google로 계속</button></div>
+<p id="msg"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// 서버 주소와 공개 키 (scripts/rank.gd 의 URL · ANON_KEY 와 같은 값. anon 키는 공개용. service_role 키는 절대 넣지 않는다)
+const URL = "https://kjeqosceaqjnletwrwcs.supabase.co";
+const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqZXFvc2NlYXFqbmxldHdyd2NzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzI5NTgsImV4cCI6MjExMTc0ODk1OH0.gICFD9LtFgiKGmYVa_6tQJkIHNHdNKZQe6l6ClrY8Dw";
+const SAY = {
+  linked: ["연동했어요. 게임으로 돌아가세요", true],
+  restored: ["진행을 불러왔어요. 게임으로 돌아가세요", true],
+  same: ["이미 이 계정에 연동돼 있어요. 게임으로 돌아가세요", true],
+  taken: ["이 계정은 다른 진행에 연동돼 있어요. 그 진행을 쓰려면 게임에서 '불러오기'를 눌러 주세요", false],
+  nolink: ["이 계정에 연동된 진행이 없어요", false],
+  nosave: ["불러올 저장이 없어요", false],
+  code: ["확인 코드가 맞지 않아요. 게임에서 다시 눌러 주세요", false],
+  session: ["시간이 지났어요. 게임에서 다시 눌러 주세요", false],
+  login: ["로그인하지 못했어요. 다시 해 주세요", false],
+};
+const msg = document.getElementById("msg");
+function show(t, ok) { msg.textContent = t; msg.className = ok ? "ok" : "bad"; }
+// 게임이 연 주소: ?s=세션. 무엇을 할지(mode)와 대상 플레이어 번호는 주소를 믿지 않고 서버에서 받는다 (er_link_info).
+// 로그인하러 다녀오는 동안 잃지 않게 세션과 확인 코드를 이 탭에만 저장해 둔다
+const q = new URLSearchParams(location.search);
+const ss = {get: (k) => { try { return sessionStorage.getItem(k); } catch (_) { return null; } },
+            set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) {} },
+            clear: () => { try { sessionStorage.removeItem("er_s"); sessionStorage.removeItem("er_c"); } catch (_) {} }};
+if (q.get("s")) ss.set("er_s", q.get("s"));
+const S = q.get("s") || ss.get("er_s");
+const codeBox = document.getElementById("code");
+async function info() {
+  const r = await fetch(URL + "/rest/v1/rpc/er_link_info", {method: "POST",
+    headers: {apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY, "Content-Type": "application/json"},
+    body: JSON.stringify({p_session: S})});
+  return r.ok ? await r.json() : null;
+}
+if (!S) { show("게임 안 상점 → 계정에서 열어 주세요", false); }
+else if (!URL) { show("연동 서버를 준비하고 있어요", false); }
+else {
+  const sb = supabase.createClient(URL, ANON_KEY, {auth: {flowType: "pkce", detectSessionInUrl: true, persistSession: true}});
+  const back = location.origin + location.pathname;
+  sb.auth.getSession().then(async ({data}) => {
+    if (data.session) {   // 로그인하고 돌아왔으면 묶기
+      show("연결하는 중", true);
+      const {data: r, error} = await sb.rpc("er_link_attach", {p_session: S, p_code: ss.get("er_c") || ""});
+      const st = error ? "login" : (r && (r.state || r.why)) || "login";
+      const [t, ok] = SAY[st] || SAY.login;
+      show(t, ok);
+      ss.clear();
+      await sb.auth.signOut();   // 브라우저에 로그인을 남기지 않는다
+      return;
+    }
+    let d = null;
+    try { d = await info(); } catch (_) {}
+    if (!d || !d.ok) { show(SAY.session[0], false); ss.clear(); return; }
+    const no = d.player_no ? String(d.player_no) : "번호 없음";
+    if (d.mode === "restore") {
+      document.getElementById("title").textContent = "연동한 계정으로 불러오기";
+      document.getElementById("lead").textContent = "예전에 연동한 Apple·Google 계정으로 로그인하면 그 진행을 아래 플레이어 번호의 기기로 가져와요. 그 기기의 지금 진행은 바뀌어요.";
+      document.getElementById("what").textContent = "진행을 가져갈 기기: 플레이어 번호 " + no;
+    } else {
+      document.getElementById("what").textContent = "연동할 진행: 플레이어 번호 " + no;
+    }
+    document.getElementById("who").hidden = false;
+    document.getElementById("btns").hidden = false;
+    for (const p of ["apple", "google"]) {
+      document.getElementById(p).onclick = async () => {
+        const c = codeBox.value.trim();
+        if (!/^\d{6}$/.test(c)) { show("게임 화면의 확인 코드 6자리를 넣어 주세요", false); return; }
+        ss.set("er_c", c);
+        document.querySelectorAll("button").forEach(b => b.disabled = true);
+        const {error} = await sb.auth.signInWithOAuth({provider: p, options: {redirectTo: back}});
+        if (error) { show(SAY.login[0], false); document.querySelectorAll("button").forEach(b => b.disabled = false); }
+      };
+    }
+  });
+}
+</script>
+</body></html>
