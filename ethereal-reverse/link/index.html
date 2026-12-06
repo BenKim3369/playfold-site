@@ -24,7 +24,7 @@ label{display:block;margin-top:14px}input{width:100%;box-sizing:border-box;font-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // 서버 주소와 공개 키 (scripts/rank.gd 의 URL · ANON_KEY 와 같은 값. anon 키는 공개용. service_role 키는 절대 넣지 않는다)
-const URL = "https://kjeqosceaqjnletwrwcs.supabase.co";
+const API = "https://kjeqosceaqjnletwrwcs.supabase.co";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqZXFvc2NlYXFqbmxldHdyd2NzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzI5NTgsImV4cCI6MjExMTc0ODk1OH0.gICFD9LtFgiKGmYVa_6tQJkIHNHdNKZQe6l6ClrY8Dw";
 const SAY = {
   linked: ["연동했어요. 게임으로 돌아가세요", true],
@@ -49,15 +49,15 @@ if (q.get("s")) ss.set("er_s", q.get("s"));
 const S = q.get("s") || ss.get("er_s");
 const codeBox = document.getElementById("code");
 async function info() {
-  const r = await fetch(URL + "/rest/v1/rpc/er_link_info", {method: "POST",
+  const r = await fetch(API + "/rest/v1/rpc/er_link_info", {method: "POST",
     headers: {apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY, "Content-Type": "application/json"},
     body: JSON.stringify({p_session: S})});
   return r.ok ? await r.json() : null;
 }
 if (!S) { show("게임 안 상점 → 계정에서 열어 주세요", false); }
-else if (!URL) { show("연동 서버를 준비하고 있어요", false); }
+else if (!API) { show("연동 서버를 준비하고 있어요", false); }
 else {
-  const sb = supabase.createClient(URL, ANON_KEY, {auth: {flowType: "pkce", detectSessionInUrl: true, persistSession: true}});
+  const sb = supabase.createClient(API, ANON_KEY, {auth: {flowType: "pkce", detectSessionInUrl: true, persistSession: true}});
   const back = location.origin + location.pathname;
   sb.auth.getSession().then(async ({data}) => {
     if (data.session) {   // 로그인하고 돌아왔으면 묶기
