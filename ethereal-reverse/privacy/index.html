@@ -7,96 +7,122 @@
 <style>
 body{max-width:720px;margin:0 auto;padding:24px 16px 48px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.7;color:#222;background:#fff}
 h1{font-size:1.5em}h2{font-size:1.15em;margin-top:2em}
+table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
 a{color:#2a5db0;word-break:break-all}
-@media (prefers-color-scheme:dark){body{color:#ddd;background:#141414}a{color:#8ab4f8}}
+@media (prefers-color-scheme:dark){body{color:#ddd;background:#141414}a{color:#8ab4f8}td,th{border-color:#444}}
 </style>
 </head>
 <body>
 <p><a href="#en">English</a></p>
 <h1>에테리얼 리버스 개인정보처리방침</h1>
-<p>에테리얼 리버스(이하 "게임")를 만든 플레이폴드(PLAYFOLD, 이하 "개발자")는 이용자의 개인정보를 소중히 다루고, 관련 법령을 지켜요. 이 방침은 게임이 어떤 정보를 왜 쓰는지 알려 드려요.</p>
-<h2>1. 개발자가 직접 모으는 정보</h2>
-<p>개발자는 이름, 연락처, 이메일 같은 개인정보를 모으지 않아요. 게임 진행 기록은 이용자의 기기 안에만 저장되고, 게임을 지우면 함께 지워져요.</p>
-<p>순위(주간 토벌전)를 위해 다음 정보만 개발자 서버로 보내요.</p>
+<p>에테리얼 리버스(이하 "게임")를 만든 플레이폴드(PLAYFOLD, 이하 "개발자")는 개인정보 보호법 등 관련 법령을 지키며 이용자의 개인정보를 처리합니다. 이 방침은 게임이 어떤 정보를 왜 처리하는지 알려 드립니다.</p>
+
+<h2>1. 처리하는 정보와 목적</h2>
+<p>게임은 진행 기록을 기기에 저장하고, 기기를 바꾸거나 저장이 손상되었을 때 되살릴 수 있도록 개발자 서버에도 보관합니다. 서버에서 처리하는 정보는 다음과 같습니다.</p>
 <ul>
-<li>게임이 자동으로 만든 익명 계정 번호 (이름이나 기기와 연결되지 않아요)</li>
-<li>이용자가 정한 닉네임</li>
-<li>주간 토벌전 점수와 최고 스테이지, 기록한 시각</li>
+<li>게임이 자동으로 만든 익명 계정 식별자와 8자리 플레이어 번호. 이름이나 연락처와 연결되지 않습니다.</li>
+<li>게임 진행 기록: 재화, 동료, 장비, 결제로 받은 상품 기록 등 게임 안 데이터</li>
+<li>순위 기록: 닉네임(순위를 공개할 때 이용자가 정한 경우), 토벌전 점수, 최고 스테이지, 전투력, 탑 층수</li>
+<li>결제 확인 기록: 스토어 거래 번호, 구매한 상품, 시각, 환불 여부</li>
+<li>게임 이용 기록: 게임을 켠 시각, 진행 단계, 광고·결제·임무 이용 여부. 서비스 개선 통계에만 쓰고 120일 뒤 삭제합니다.</li>
+<li>계정 연동을 선택한 경우: Apple 또는 Google이 알려 주는 계정 식별자와 이메일 주소. Google은 계정 이름과 프로필 사진 주소도 함께 알려 주며, 게임에 표시하거나 다른 용도로 쓰지 않습니다. Apple의 '나의 이메일 가리기'를 선택하면 가려진 주소입니다.</li>
+<li>오류 보고: 앱이 멈추거나 종료될 때 기기 모델, 운영체제 버전, 앱 버전, 오류가 난 위치와 직전 동작 기록. 이름·연락처 같은 개인정보는 보내지 않도록 설정했습니다.</li>
 </ul>
-<p>이 정보는 순위를 보여 주고 부정 기록을 막는 데만 써요. 다른 곳에 팔거나 넘기지 않아요.</p>
+<p>이 정보는 진행 기록 보관과 복구, 기기 변경, 순위, 결제 확인과 환불 처리, 우편 보상, 부정 이용 방지, 오류 수정에만 사용합니다. 다른 곳에 판매하거나 제공하지 않습니다.</p>
+
+<h2>2. 보유 기간과 파기</h2>
 <ul>
-<li>보관: 서버는 Supabase(Supabase Inc.)가 운영하고, 데이터는 대한민국(서울) 리전에 저장돼요. 개발자는 순위 서버 운영을 Supabase에 맡겨요(처리 위탁).</li>
-<li>기간: 이용자가 삭제를 요청할 때까지 보관해요. 순위 서비스를 끝내면 지체 없이 지워요.</li>
-<li>삭제: <a href="mailto:support@play-fold.net">support@play-fold.net</a>으로 닉네임과 함께 삭제를 요청하면 7일 안에 계정과 기록을 모두 지워요.</li>
-<li>전송 중에는 암호화(HTTPS)해요.</li>
+<li>이용자가 삭제할 때까지 보관하고, 서비스를 종료하면 지체 없이 파기합니다.</li>
+<li>결제 기록은 전자상거래 등에서의 소비자보호에 관한 법률에 따라 5년 동안 보관한 뒤 파기합니다. 계정을 삭제하면 결제 기록과 계정의 연결을 끊습니다.</li>
+<li>게임 이용 기록은 120일, 오류 보고는 오류 보고 서비스의 보관 기간(최대 90일) 동안 보관합니다.</li>
+<li>삭제 방법: 게임 안 상점 → 톱니(계정) → '서버 기록 삭제'를 두 번 누르면 바로 삭제됩니다. 계정, 연동한 로그인 정보, 클라우드 저장, 순위 기록이 함께 삭제됩니다. support@play-fold.net으로 플레이어 번호와 함께 요청하셔도 7일 안에 삭제합니다.</li>
+<li>기기 안의 진행 기록은 게임을 삭제하면 함께 지워집니다.</li>
 </ul>
-<h2>2. 광고 (Google AdMob)</h2>
-<p>게임은 이용자가 직접 눌러서 보는 보상형 광고를 보여 줘요. 광고는 Google AdMob이 제공하고, Google이 다음 정보를 모을 수 있어요.</p>
+
+<h2>3. 처리 위탁과 국외 이전</h2>
+<p>개발자는 서비스 운영을 위해 다음 업체에 정보 처리를 맡기거나, 다음 업체로 정보가 전송됩니다. 정보는 게임을 이용할 때 인터넷으로 암호화(HTTPS)되어 전송됩니다.</p>
+<table>
+<tr><th>받는 곳</th><th>나라</th><th>정보</th><th>목적</th><th>보관 기간</th></tr>
+<tr><td>Supabase Inc.</td><td>저장 위치 대한민국(서울 리전), 회사 소재지 미국</td><td>1번의 서버 정보</td><td>서버 운영, 클라우드 저장, 순위, 결제 확인</td><td>2번과 같음</td></tr>
+<tr><td>Functional Software, Inc. (Sentry)</td><td>미국</td><td>오류 보고</td><td>오류 원인 찾기</td><td>최대 90일</td></tr>
+<tr><td>Google LLC (AdMob, User Messaging Platform)</td><td>미국</td><td>4번의 광고 정보</td><td>보상형 광고, 동의 관리</td><td>Google 방침에 따름</td></tr>
+<tr><td>Apple Inc. / Google LLC (계정 연동)</td><td>미국</td><td>연동할 때의 로그인 요청</td><td>계정 연동 로그인</td><td>각 회사 방침에 따름</td></tr>
+</table>
+<p>국외 이전을 원하지 않으시면 계정 연동을 하지 않고, 추적 허용을 끄시면 됩니다. 오류 보고와 서버 처리는 게임 제공에 필요하므로, 원하지 않으시면 게임 이용을 중단하고 위 방법으로 삭제를 요청해 주십시오.</p>
+
+<h2>4. 광고 (Google AdMob)</h2>
+<p>게임은 이용자가 직접 눌러서 보는 보상형 광고를 보여 줍니다. 광고는 Google AdMob이 제공하며, Google이 다음 정보를 수집할 수 있습니다.</p>
 <ul>
 <li>광고 식별자(iOS IDFA, Android 광고 ID)</li>
 <li>기기 종류, 운영체제, 대략적인 위치(IP 기준), 앱 사용 정보</li>
 <li>광고를 보거나 누른 기록</li>
 </ul>
-<p>이 정보는 광고를 고르고, 광고 성과를 재고, 부정 클릭을 막는 데 쓰여요. iOS에서는 처음 실행할 때 추적 허용 여부를 물어보고, 허용하지 않으면 광고 식별자를 쓰지 않아요. 허용하지 않아도 게임과 광고 보상은 똑같이 받을 수 있어요.</p>
-<p>Google이 정보를 어떻게 쓰는지는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/technologies/partner-sites">파트너 사이트 정보 이용 안내</a>에서 볼 수 있어요.</p>
-<p>유럽경제지역, 영국 등 동의가 필요한 지역에서는 처음 실행할 때 동의 창이 떠요.</p>
-<h2>3. 인앱 구매</h2>
-<p>인앱 구매 결제는 Apple App Store와 Google Play가 처리해요. 개발자는 카드 번호 같은 결제 정보를 받지 않아요.</p>
-<h2>4. 아동</h2>
-<p>게임은 만 12세 이상을 대상으로 해요. 개발자는 만 14세 미만 아동의 개인정보를 알면서 모으지 않아요.</p>
-<h2>5. 이용자의 선택</h2>
+<p>이 정보는 광고 선택, 광고 성과 측정, 부정 클릭 방지에 쓰입니다. iOS에서는 처음 실행할 때 추적 허용 여부를 묻고, 허용하지 않으면 광고 식별자를 쓰지 않습니다. 허용하지 않아도 게임과 광고 보상은 똑같이 받을 수 있습니다. 유럽경제지역, 영국 등 동의가 필요한 지역에서는 처음 실행할 때 동의 창이 나타납니다.</p>
+<p>Google의 정보 이용은 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/technologies/partner-sites">파트너 사이트 정보 이용 안내</a>에서 확인할 수 있습니다.</p>
+
+<h2>5. 인앱 구매</h2>
+<p>결제는 Apple App Store와 Google Play가 처리하며, 개발자는 카드 번호 같은 결제 정보를 받지 않습니다. 결제가 정상인지 확인하기 위해 스토어 거래 번호를 Apple·Google 서버에 조회하고, 환불되면 그 결제로 받은 상품을 게임에서 되돌립니다. 결제할 때 어느 게임 계정의 결제인지 확인하기 위해 게임 계정 식별값(Google에는 그 값을 해시한 값)을 함께 보냅니다. 결제 취소와 환불은 <a href="https://play-fold.net/ethereal-reverse/refund/">결제 취소·환불 안내</a>를 확인해 주십시오. 미성년자 결제 취소를 요청할 때 받은 서류는 확인이 끝나면 바로 파기합니다.</p>
+
+<h2>6. 아동</h2>
+<p>게임은 만 12세 이상을 대상으로 합니다. 개발자는 만 14세 미만 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+
+<h2>7. 이용자의 권리</h2>
 <ul>
-<li>iOS: 설정 &gt; 개인정보 보호 및 보안 &gt; 추적에서 추적 허용을 언제든 끌 수 있어요.</li>
-<li>Android: 설정 &gt; Google &gt; 광고에서 광고 ID를 재설정하거나 삭제할 수 있어요.</li>
+<li>이용자는 언제든 자신의 정보에 대한 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다. support@play-fold.net으로 플레이어 번호와 함께 요청하시면 10일 안에 처리합니다.</li>
+<li>iOS: 설정 → 개인정보 보호 및 보안 → 추적에서 추적 허용을 끌 수 있습니다.</li>
+<li>Android: 설정 → Google → 광고에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
 </ul>
-<h2>6. 바뀔 때</h2>
-<p>이 방침이 바뀌면 이 페이지에 알리고 시행일을 고쳐요.</p>
-<h2>7. 문의</h2>
-<p>개인정보에 관한 문의는 <a href="mailto:support@play-fold.net">support@play-fold.net</a>으로 보내 주세요.</p>
-<p>시행일: 2026년 11월 20일</p>
+
+<h2>8. 안전성 확보 조치</h2>
+<p>전송 구간 암호화(HTTPS), 데이터베이스 접근 권한 최소화, 관리자 키의 앱 미포함, 결제의 서버 검증을 적용하고 있습니다.</p>
+
+<h2>9. 개인정보 보호책임자와 문의</h2>
+<p>개인정보 보호책임자: 플레이폴드 대표<br>문의: support@play-fold.net</p>
+<p>개인정보 침해 신고와 상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118), 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972)에도 하실 수 있습니다.</p>
+
+<h2>10. 변경</h2>
+<p>이 방침이 바뀌면 이 페이지에 알리고 시행일을 고칩니다.</p>
+<p>시행일: 2026년 12월 6일 (이전 시행일: 2026년 11월 20일)</p>
+
 <hr>
-<section id="en" lang="en">
-<h1>Ethereal Reverse Privacy Policy</h1>
-<p>PLAYFOLD (the "Developer"), maker of Ethereal Reverse (the "Game"), respects your privacy and follows applicable laws. This policy explains what information the Game uses and why.</p>
-<h2>1. Information the Developer collects</h2>
-<p>The Developer does not collect personal information such as your name, contact details or email. Your game progress is stored only on your device, and deleting the Game also deletes it.</p>
-<p>For the weekly raid leaderboard, the Game sends only the following to the Developer's server:</p>
+<h1 id="en">Ethereal Reverse Privacy Policy</h1>
+<p>PLAYFOLD (the "Developer"), maker of Ethereal Reverse (the "Game"), processes personal information in accordance with the Personal Information Protection Act of Korea and other applicable laws.</p>
+<h2>1. Information processed and purposes</h2>
+<p>The Game stores progress on your device and also keeps it on the Developer's server so it can be restored when you change devices or your save is damaged. The server processes:</p>
 <ul>
-<li>An anonymous account number created automatically by the Game (not linked to your name or device)</li>
-<li>The nickname you choose</li>
-<li>Your weekly raid score, highest stage and the time of the record</li>
+<li>An anonymous account identifier and 8-digit player number created by the Game, not linked to your name or contact details</li>
+<li>Game progress data (currencies, companions, equipment, purchased item records)</li>
+<li>Leaderboard records: nickname (if you set one when leaderboards are open), raid score, highest stage, power and tower floor</li>
+<li>Purchase verification records: store transaction ID, product, time and refund status</li>
+<li>Usage records: launch time, progress step, use of ads, purchases and missions. Used only for service statistics and deleted after 120 days</li>
+<li>If you choose account linking: the account identifier and email address provided by Apple or Google (a relay address if you use Apple's Hide My Email). Google also provides your account name and profile picture URL; we do not display or use them.</li>
+<li>Error reports: device model, OS version, app version, error location and recent actions when the app hangs or crashes. Configured not to send names or contact details</li>
 </ul>
-<p>This information is used only to show rankings and prevent fraudulent records. It is never sold or shared.</p>
+<p>This information is used only for saving and restoring progress, device changes, leaderboards, purchase verification and refunds, in-game mail rewards, fraud prevention and fixing errors. It is never sold or shared.</p>
+<h2>2. Retention and deletion</h2>
 <ul>
-<li>Storage: the server is operated by Supabase (Supabase Inc.) and the data is stored in the Seoul, South Korea region. The Developer entrusts leaderboard processing to Supabase.</li>
-<li>Retention: kept until you request deletion. If the leaderboard service ends, the data is deleted without delay.</li>
-<li>Deletion: email <a href="mailto:support@play-fold.net">support@play-fold.net</a> with your nickname and we will delete your account and records within 7 days.</li>
-<li>Data is encrypted in transit (HTTPS).</li>
+<li>Kept until you delete it, and deleted without delay if the service ends.</li>
+<li>Purchase records are kept for 5 years as required by Korean e-commerce law; the link to your account is removed when you delete your account.</li>
+<li>Usage records are kept for 120 days and error reports for up to 90 days.</li>
+<li>To delete: in the Game, Store → gear icon (Account) → "서버 기록 삭제" (Delete server data), tapped twice. Your account, linked sign-in, cloud save and leaderboard records are deleted immediately. You may also email support@play-fold.net with your player number; we delete within 7 days.</li>
+<li>Progress stored on your device is removed when you delete the Game.</li>
 </ul>
-<h2>2. Advertising (Google AdMob)</h2>
-<p>The Game shows rewarded ads that you choose to watch. Ads are provided by Google AdMob, and Google may collect the following:</p>
-<ul>
-<li>Advertising identifiers (iOS IDFA, Android Advertising ID)</li>
-<li>Device type, operating system, approximate location (based on IP address) and app usage</li>
-<li>Records of ads viewed or tapped</li>
-</ul>
-<p>This information is used to select ads, measure ad performance and prevent fraudulent clicks. On iOS, the Game asks for tracking permission on first launch. If you decline, the advertising identifier is not used, and you still get the same game and ad rewards.</p>
-<p>To learn how Google uses this information, see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
-<p>In regions that require consent, such as the European Economic Area and the United Kingdom, a consent form appears on first launch.</p>
-<h2>3. In-app purchases</h2>
-<p>In-app purchases are processed by the Apple App Store and Google Play. The Developer never receives payment information such as card numbers.</p>
-<h2>4. Children</h2>
-<p>The Game is intended for users aged 12 and older. The Developer does not knowingly collect personal information from children under 14 (under 13 in the United States).</p>
-<h2>5. Your choices</h2>
-<ul>
-<li>iOS: You can turn off tracking at any time in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
-<li>Android: You can reset or delete your Advertising ID in Settings &gt; Google &gt; Ads.</li>
-</ul>
-<h2>6. Changes</h2>
-<p>If this policy changes, we will post the update on this page and revise the effective date.</p>
-<h2>7. Contact</h2>
-<p>For privacy questions, contact <a href="mailto:support@play-fold.net">support@play-fold.net</a>.</p>
-<p>Effective date: November 20, 2026</p>
-</section>
+<h2>3. Processors and international transfers</h2>
+<p>Supabase Inc. (data stored in the Seoul, Korea region; company in the USA): server operation, cloud save, leaderboards, purchase verification. Functional Software, Inc. (Sentry, USA): error reports, up to 90 days. Google LLC (AdMob, User Messaging Platform, USA): rewarded ads and consent. Apple Inc. and Google LLC (USA): sign-in for account linking. Data is transmitted over encrypted connections (HTTPS) while you use the Game.</p>
+<h2>4. Advertising (Google AdMob)</h2>
+<p>The Game shows rewarded ads that you choose to watch. Google may collect advertising identifiers (IDFA, Android advertising ID), device type, OS, approximate location (IP) and app usage, and ad views and clicks, to select ads, measure performance and prevent fraud. On iOS the Game asks for tracking permission on first launch; if you decline, the advertising identifier is not used and you receive the same game and ad rewards. In regions that require consent (such as the EEA and UK) a consent form appears on first launch. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from partner sites</a>.</p>
+<h2>5. In-app purchases</h2>
+<p>Payments are processed by the Apple App Store and Google Play; the Developer never receives payment details such as card numbers. The Developer checks store transaction IDs with Apple and Google to verify purchases and reverses items from refunded purchases. A game account identifier (hashed for Google) is attached to purchases to identify the account. See the <a href="https://play-fold.net/ethereal-reverse/refund/">refund guide</a> (Korean).</p>
+<h2>6. Children</h2>
+<p>The Game is intended for ages 12 and over. The Developer does not knowingly collect personal information from children under 14.</p>
+<h2>7. Your rights</h2>
+<p>You may request access, correction, deletion or suspension of processing at any time by emailing support@play-fold.net with your player number; we respond within 10 days. iOS: Settings → Privacy &amp; Security → Tracking. Android: Settings → Google → Ads.</p>
+<h2>8. Security</h2>
+<p>Encrypted transmission (HTTPS), least-privilege database access, no administrator keys in the app, and server-side purchase verification.</p>
+<h2>9. Contact</h2>
+<p>Privacy officer: Representative, PLAYFOLD. Contact: support@play-fold.net</p>
+<h2>10. Changes</h2>
+<p>Changes are announced on this page with a new effective date.</p>
+<p>Effective date: December 6, 2026 (previous: November 20, 2026)</p>
 </body>
 </html>
