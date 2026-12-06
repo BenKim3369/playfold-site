@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에테리얼 리버스 쿠폰</title><style>
+:root{--fg:#222;--bg:#fff;--line:#ccc;--dim:#666;--ok:#1d7a3a;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#141414;--line:#444;--dim:#aaa;--ok:#5fcf86;--bad:#ff8a80}}
+body{max-width:480px;margin:0 auto;padding:32px 16px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;color:var(--fg);background:var(--bg)}
+h1{font-size:1.4em}label{display:block;margin-top:16px;font-weight:600}
+input{width:100%;box-sizing:border-box;font-size:1.1em;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+button{margin-top:20px;width:100%;font-size:1.1em;padding:12px;border:0;border-radius:8px;background:#3b2a6b;color:#fff}
+button:disabled{opacity:.5}p.note{color:var(--dim);font-size:.92em}#msg{margin-top:16px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style></head><body>
+<h1>에테리얼 리버스 쿠폰</h1>
+<p class="note">플레이어 번호는 게임 안 상점 → 계정에 있어요. 보상은 게임 우편함으로 가요.</p>
+<form id="f">
+<label for="sid">플레이어 번호</label><input id="sid" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required autocomplete="off">
+<label for="code">쿠폰 코드</label><input id="code" maxlength="32" required autocomplete="off" autocapitalize="characters">
+<button id="go">받기</button>
+</form>
+<p id="msg"></p>
+<script>
+// 서버 주소와 공개 키 (scripts/rank.gd 의 URL · ANON_KEY 와 같은 값. anon 키는 공개용)
+const URL = "https://kjeqosceaqjnletwrwcs.supabase.co";
+const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqZXFvc2NlYXFqbmxldHdyd2NzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzI5NTgsImV4cCI6MjExMTc0ODk1OH0.gICFD9LtFgiKGmYVa_6tQJkIHNHdNKZQe6l6ClrY8Dw";
+// 번호·코드가 틀렸는지는 따로 알려 주지 않는다 (맞히기 막기, 서버가 invalid 하나로 답한다)
+const WHY = {invalid: "플레이어 번호와 쿠폰 코드를 확인해 주세요", already: "이미 받은 쿠폰이에요",
+  refund: "환불된 결제를 정리한 뒤에 받을 수 있어요. 게임을 한 번 켜 주세요", rate: "잠시 뒤 다시 해 주세요"};
+const q = new URLSearchParams(location.search);
+if (/^\d{8}$/.test(q.get("id") || "")) document.getElementById("sid").value = q.get("id");
+const msg = document.getElementById("msg"), go = document.getElementById("go");
+function show(t, ok) { msg.textContent = t; msg.className = ok ? "ok" : "bad"; }
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!URL) { show("쿠폰 서버를 준비하고 있어요", false); return; }
+  go.disabled = true;
+  try {
+    const r = await fetch(URL + "/rest/v1/rpc/er_coupon_redeem", {method: "POST",
+      headers: {apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY, "Content-Type": "application/json"},
+      body: JSON.stringify({p_short_id: parseInt(document.getElementById("sid").value, 10), p_code: document.getElementById("code").value.trim()})});
+    const d = await r.json();
+    if (r.ok && d.ok) show("「" + d.title + "」 보상을 우편함으로 보냈어요", true);
+    else show(WHY[d && d.why] || "받지 못했어요. 잠시 뒤 다시 해 주세요", false);
+  } catch (_) { show("서버에 연결할 수 없어요", false); }
+  go.disabled = false;
+});
+</script>
+</body></html>
