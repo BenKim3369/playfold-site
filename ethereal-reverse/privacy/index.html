@@ -20,7 +20,7 @@ a{color:#2a5db0;word-break:break-all}
 <h2>1. 처리하는 정보와 목적</h2>
 <p>게임은 진행 기록을 기기에 저장하고, 기기를 바꾸거나 저장이 손상되었을 때 되살릴 수 있도록 개발자 서버에도 보관합니다. 서버에서 처리하는 정보는 다음과 같습니다.</p>
 <ul>
-<li>게임이 자동으로 만든 익명 계정 식별자와 8자리 플레이어 번호. 이름이나 연락처와 연결되지 않습니다.</li>
+<li>게임은 계정 식별자와 8자리 플레이어 번호를 자동으로 생성합니다. 계정 연동을 선택하면 이 식별자는 Apple 또는 Google에서 제공하는 계정 정보와 이메일 주소에 연결됩니다. Google은 계정 이름과 프로필 사진 주소도 제공하며, 게임은 이를 표시하거나 다른 목적으로 사용하지 않습니다.</li>
 <li>게임 진행 기록: 재화, 동료, 장비, 결제로 받은 상품 기록 등 게임 안 데이터</li>
 <li>순위 기록: 닉네임(순위를 공개할 때 이용자가 정한 경우), 토벌전 점수, 최고 스테이지, 전투력, 탑 층수</li>
 <li>결제 확인 기록: 스토어 거래 번호, 구매한 상품, 시각, 환불 여부</li>
@@ -28,7 +28,7 @@ a{color:#2a5db0;word-break:break-all}
 <li>계정 연동을 선택한 경우: Apple 또는 Google이 알려 주는 계정 식별자와 이메일 주소. Google은 계정 이름과 프로필 사진 주소도 함께 알려 주며, 게임에 표시하거나 다른 용도로 쓰지 않습니다. Apple의 '나의 이메일 가리기'를 선택하면 가려진 주소입니다.</li>
 <li>오류 보고: 앱이 멈추거나 종료될 때 기기 모델, 운영체제 버전, 앱 버전, 오류가 난 위치와 직전 동작 기록. 이름·연락처 같은 개인정보는 보내지 않도록 설정했습니다.</li>
 </ul>
-<p>이 정보는 진행 기록 보관과 복구, 기기 변경, 순위, 결제 확인과 환불 처리, 우편 보상, 부정 이용 방지, 오류 수정에만 사용합니다. 다른 곳에 판매하거나 제공하지 않습니다.</p>
+<p>이 정보는 진행 기록 보관과 복구, 기기 변경, 순위, 결제 확인과 환불 처리, 우편 보상, 부정 이용 방지, 오류 수정에만 사용합니다. 개인정보를 판매하지 않습니다. 서비스 운영에 필요한 외부 업체의 정보 처리와 전송은 아래 ‘처리 위탁과 국외 이전’ 및 ‘광고’ 항목에 설명합니다.</p>
 
 <h2>2. 보유 기간과 파기</h2>
 <ul>
@@ -48,7 +48,7 @@ a{color:#2a5db0;word-break:break-all}
 <tr><td>Google LLC (AdMob, User Messaging Platform)</td><td>미국</td><td>4번의 광고 정보</td><td>보상형 광고, 동의 관리</td><td>Google 방침에 따름</td></tr>
 <tr><td>Apple Inc. / Google LLC (계정 연동)</td><td>미국</td><td>연동할 때의 로그인 요청</td><td>계정 연동 로그인</td><td>각 회사 방침에 따름</td></tr>
 </table>
-<p>국외 이전을 원하지 않으시면 계정 연동을 하지 않고, 추적 허용을 끄시면 됩니다. 오류 보고와 서버 처리는 게임 제공에 필요하므로, 원하지 않으시면 게임 이용을 중단하고 위 방법으로 삭제를 요청해 주십시오.</p>
+<p>계정 연동은 선택 사항이며, iOS의 추적 허용 요청을 거부할 수 있습니다. 계정 연동을 하지 않거나 추적을 허용하지 않아도 광고 SDK의 통신이나 모든 국외 이전이 중단되는 것은 아닙니다. 각 서비스에 전송되는 정보와 목적은 위 업체 표와 아래 ‘광고’ 항목을 확인해 주십시오. 오류 보고와 서버 처리를 원하지 않으시면 게임 이용을 중단하고 ‘보유 기간과 파기’에 안내한 방법으로 서버 기록 삭제를 요청할 수 있습니다.</p>
 
 <h2>4. 광고 (Google AdMob)</h2>
 <p>게임은 이용자가 직접 눌러서 보는 보상형 광고를 보여 줍니다. 광고는 Google AdMob이 제공하며, Google이 다음 정보를 수집할 수 있습니다.</p>
@@ -90,7 +90,7 @@ a{color:#2a5db0;word-break:break-all}
 <h2>1. Information processed and purposes</h2>
 <p>The Game stores progress on your device and also keeps it on the Developer's server so it can be restored when you change devices or your save is damaged. The server processes:</p>
 <ul>
-<li>An anonymous account identifier and 8-digit player number created by the Game, not linked to your name or contact details</li>
+<li>The Game automatically creates an account identifier and an 8-digit player number. If you choose account linking, this identifier is linked to the account information and email address provided by Apple or Google. Google also provides an account name and profile picture URL, which the Game does not display or use for other purposes.</li>
 <li>Game progress data (currencies, companions, equipment, purchased item records)</li>
 <li>Leaderboard records: nickname (if you set one when leaderboards are open), raid score, highest stage, power and tower floor</li>
 <li>Purchase verification records: store transaction ID, product, time and refund status</li>
@@ -98,7 +98,7 @@ a{color:#2a5db0;word-break:break-all}
 <li>If you choose account linking: the account identifier and email address provided by Apple or Google (a relay address if you use Apple's Hide My Email). Google also provides your account name and profile picture URL; we do not display or use them.</li>
 <li>Error reports: device model, OS version, app version, error location and recent actions when the app hangs or crashes. Configured not to send names or contact details</li>
 </ul>
-<p>This information is used only for saving and restoring progress, device changes, leaderboards, purchase verification and refunds, in-game mail rewards, fraud prevention and fixing errors. It is never sold or shared.</p>
+<p>This information is used only for saving and restoring progress, device changes, leaderboards, purchase verification and refunds, in-game mail rewards, fraud prevention and fixing errors. We do not sell personal information. Processing and transfers involving external service providers are described under “Processors and international transfers” and “Advertising” below.</p>
 <h2>2. Retention and deletion</h2>
 <ul>
 <li>Kept until you delete it, and deleted without delay if the service ends.</li>
@@ -109,6 +109,7 @@ a{color:#2a5db0;word-break:break-all}
 </ul>
 <h2>3. Processors and international transfers</h2>
 <p>Supabase Inc. (data stored in the Seoul, Korea region; company in the USA): server operation, cloud save, leaderboards, purchase verification. Functional Software, Inc. (Sentry, USA): error reports, up to 90 days. Google LLC (AdMob, User Messaging Platform, USA): rewarded ads and consent. Apple Inc. and Google LLC (USA): sign-in for account linking. Data is transmitted over encrypted connections (HTTPS) while you use the Game.</p>
+<p>Account linking is optional, and you may decline the iOS tracking permission request. Choosing not to link an account or declining tracking permission does not stop all advertising SDK communications or all international data transfers. The information sent to each service and its purposes are described above and under “Advertising” below. If you do not want error reporting or server processing, you may stop using the Game and request deletion of server records as described under “Retention and deletion.”</p>
 <h2>4. Advertising (Google AdMob)</h2>
 <p>The Game shows rewarded ads that you choose to watch. Google may collect advertising identifiers (IDFA, Android advertising ID), device type, OS, approximate location (IP) and app usage, and ad views and clicks, to select ads, measure performance and prevent fraud. On iOS the Game asks for tracking permission on first launch; if you decline, the advertising identifier is not used and you receive the same game and ad rewards. In regions that require consent (such as the EEA and UK) a consent form appears on first launch. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from partner sites</a>.</p>
 <h2>5. In-app purchases</h2>
