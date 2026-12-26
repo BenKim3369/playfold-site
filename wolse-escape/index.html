@@ -36,10 +36,16 @@
         <p class="lead">잔고 3만 원, 첫 월세 35만 원.</p>
         <p class="desc">창문 없는 고시원에서 시작합니다. 알바로 월세를 내고, 부업으로 돈을 모아 내 집을 마련하세요.</p>
         <div class="stores">
-          <a class="cta" href="https://apps.apple.com/kr/app/id6832831433">App Store에서 보기 · 400원 <span aria-hidden="true">↗</span></a>
-          <a class="cta play" href="https://play.google.com/store/apps/details?id=com.playfold.wolseescape">Google Play에서 보기 · 400원 <span aria-hidden="true">↗</span></a>
+          <a class="cta" data-store-cta="apple_kr" href="https://apps.apple.com/kr/app/id6832831433">App Store에서 보기 · 400원 <span aria-hidden="true">↗</span></a>
+          <a class="cta play" data-store-cta="play_kr" href="https://play.google.com/store/apps/details?id=com.playfold.wolseescape">Google Play에서 보기 · 400원 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+      <script>
+        if (/Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android') {
+          document.querySelector('.stores').prepend(document.querySelector('.cta.play'));
+        }
+      </script>
+      <script defer src="./metrics-kr.js"></script>
       <figure class="room"><img src="assets/first-room.webp" width="1194" height="699" alt="침대와 책상 하나가 놓인 고시원에서 노트북으로 알바하는 게임 속 인물"><figcaption>첫 번째 집 · 1.5평 고시원</figcaption></figure>
     </section>
     <section class="details" id="play" aria-labelledby="play-title">
@@ -51,5 +57,6 @@
     </section>
   </main>
   <footer class="wrap foot"><span>© 2026 PLAYFOLD</span><a href="https://play-fold.net/privacy.html">게임 개인정보처리방침</a></footer>
+  <p class="wrap" style="font-size:13px;padding-bottom:20px">광고 효과 확인을 위해 페이지 방문과 스토어 버튼 클릭을 소재별로 집계합니다. 쿠키를 사용하지 않습니다.</p>
 </body>
 </html>

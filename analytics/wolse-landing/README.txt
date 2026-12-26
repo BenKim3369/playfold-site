@@ -42,3 +42,6 @@ Japanese landing extension (local preparation, 29 November 2026):
 - Keep METRICS binding, LandingMetrics class, and object name wolse-en-v1 unchanged. Constructor adds missing JP columns with zero defaults; rerunning or partial prior migration preserves existing rows.
 - Deploy the reviewed worker before the JA client. No remote deployment, campaign budget change, or ad publication is performed by this local preparation. JA publication remains gated on 1.9.6 approval.
 - This change cannot retrospectively identify JA traffic previously reported under EN source labels. Source and CTA labels remain anonymous client claims, not verified attribution.
+
+Korean landing (26 Dec 2026)
+Filter rows by kr_ prefix. play_kr / visits is the observed Play button click rate per page load. apple_kr is separate. kr_wh is original, kr_wh_play is the Google Play end card. QA requires metrics_test=1. Only exact known campaign, medium, source and content combinations in metrics-kr.js receive creative labels. Counts cannot establish purchases.
