@@ -2,6 +2,16 @@ import { DurableObject } from 'cloudflare:workers';
 
 const ORIGIN = 'https://play-fold.net';
 const SOURCES = new Set(['instagram_paid_rank_v3', 'instagram_organic', 'facebook_organic', 'direct', 'other', 'ja_instagram_paid_reel_v1', 'ja_instagram_organic', 'ja_facebook_organic', 'ja_direct', 'ja_other','kr_other','kr_wh','kr_wh_play','kr_court','kr_bldg','kr_first_rent_android','kr_invest_android']);
+// KR campaign IDs only. Never forward arbitrary query data to a store.
+function isCreative(value) {
+  if (typeof value !== 'string' || value.length > 30) return false;
+  const m = /^wolse_(android|ios)_(bldg|court|wh|whplay|firstrent|invest|landlord)_((?:26|27)\d{4})$/.exec(value);
+  if (!m) return false;
+  const d = m[3];
+  return new Date(Date.UTC(2000 + Number(d.slice(0,2)), Number(d.slice(2,4))-1, Number(d.slice(4)))).toISOString().slice(2,10).replaceAll('-', '') === d;
+}
+const linked = new Set(['bldg','court','wh','wh_play','first_rent_android','invest_android']);
+const jungso = new Set(['money_a','endings_c','jungso_ios_money_a_261228','jungso_ios_endings_c_261228','jungso_ios_money_a_261229','jungso_ios_endings_c_261229']);
 const CTAS = new Set(['hero_us', 'hero_gb', 'bottom_us', 'bottom_gb', 'hero_jp', 'bottom_jp','play_kr','apple_kr']);
 const MAX_BYTES = 512;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -13,11 +23,11 @@ function authorized(request, secret) {
   for (let i = 0; i < expected.length; i++) difference |= expected.charCodeAt(i) ^ received.charCodeAt(i);
   return difference === 0;
 }
-export function validateEvent(input) {
+export function validateEvent(input, isJungso = false) {
   if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(key => !['v','page','source','event','cta','qa'].includes(key))) return null;
-  if (input.v !== 1 || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(input.page) || !SOURCES.has(input.source) || typeof input.qa !== 'boolean') return null;
+  if (input.v !== 1 || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(input.page) || (isJungso ? !jungso.has(input.source) : !SOURCES.has(input.source) && !linked.has(input.source) && !isCreative(input.source)) || typeof input.qa !== 'boolean') return null;
   if (input.event === 'visit' && input.cta === undefined) return input;
-  if (input.event === 'store_click' && CTAS.has(input.cta)) return input;
+  if (input.event === 'store_click' && (isJungso ? input.cta === 'apple_kr' : CTAS.has(input.cta))) return input;
   return null;
 }
 function reportRange(url) {
@@ -33,13 +43,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/health' && request.method === 'GET') return json({ok:true,version:'wolse-metrics-v1'});
-    if (url.pathname === '/report' && request.method === 'GET') {
+    const isJungso = url.pathname === '/jungso/events' || url.pathname === '/jungso/report';
+    const bucket = isJungso ? 'jungso-kr-v1' : 'wolse-en-v1';
+    if ((url.pathname === '/report' || url.pathname === '/jungso/report') && request.method === 'GET') {
       if (!authorized(request, env.REPORT_TOKEN)) return json({error:'unauthorized'},401);
       const range = reportRange(url);
       if (!range) return json({error:'invalid_range'},400);
-      return json(await env.METRICS.getByName('wolse-en-v1').report(range));
+      return json(await env.METRICS.getByName(bucket).report(range));
     }
-    if (url.pathname !== '/collect') return json({error:'not_found'},404);
+    if (url.pathname !== '/collect' && url.pathname !== '/jungso/events') return json({error:'not_found'},404);
     if (request.headers.get('Origin') !== ORIGIN) return json({error:'origin'},403);
     const cors = {'Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin','Cache-Control':'no-store'};
     if (request.method === 'OPTIONS') return new Response(null,{status:204,headers:{...cors,'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400'}});
@@ -56,10 +68,10 @@ export default {
       chunks.push(value);
     }
     let input;
-    try { const bytes = new Uint8Array(length); let offset=0; for (const chunk of chunks) { bytes.set(chunk,offset); offset+=chunk.length; } input=validateEvent(JSON.parse(new TextDecoder().decode(bytes))); } catch { }
+    try { const bytes = new Uint8Array(length); let offset=0; for (const chunk of chunks) { bytes.set(chunk,offset); offset+=chunk.length; } input=validateEvent(JSON.parse(new TextDecoder().decode(bytes)),isJungso); } catch { }
     if (!input) return new Response(null,{status:400,headers:cors});
     try {
-      const accepted = await env.METRICS.getByName('wolse-en-v1').record(input);
+      const accepted = await env.METRICS.getByName(bucket).record(input);
       return new Response(null,{status:accepted ? 204 : 429,headers:cors});
     } catch { return new Response(null,{status:503,headers:cors}); }
   }

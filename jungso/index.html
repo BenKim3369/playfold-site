@@ -17,7 +17,9 @@
 <script>
 const sale=false; // 한국 스토어 400원 확인 및 대표 승인 후에만 true. 행사 종료 시 false.
 const query=new URLSearchParams(location.search);
-const material=({money_a:'A',endings_c:'C'})[query.get('utm_content')] || 'direct';
+const content=query.getAll('utm_content').length===1 ? query.get('utm_content') : '';
+const material=['money_a','jungso_ios_money_a_261228','jungso_ios_money_a_261229'].includes(content) ? 'A' :
+ ['endings_c','jungso_ios_endings_c_261228','jungso_ios_endings_c_261229'].includes(content) ? 'C' : 'direct';
 if(material==='C'){
  const hook=document.querySelector('.hook');
  const second=hook.querySelector('span');
@@ -28,5 +30,21 @@ if(material==='C'){
 }
 const store=document.querySelector('#store');
 if(sale)store.textContent='400원에 시작하기 ↗';
-if(material==='A'||material==='C')store.href+='?ct=jungso400_'+material;
+if(material!=='direct'){
+  store.href+='?pt=129480884&ct='+content+'&mt=8';
+  const page=crypto.randomUUID();
+  const qa=query.get('metrics_test')==='1'||location.hostname!=='play-fold.net';
+  const sent=new Set();
+  function record(event){
+    if(sent.has(event)||document.visibilityState==='hidden'&&event==='visit')return;
+    const data={v:1,page,source:content,event,qa};
+    if(event==='store_click')data.cta='apple_kr';
+    sent.add(event);
+    const url='https://wolse-landing-metrics.chununrok-kuc3369.workers.dev/jungso/events';
+    fetch(url,{method:'POST',body:JSON.stringify(data),credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{});
+  }
+  record('visit');
+  document.addEventListener('visibilitychange',()=>record('visit'));
+  for(const type of ['click','auxclick'])store.addEventListener(type,e=>{if(type==='click'||e.button===1)record('store_click')});
+}
 </script></body></html>
