@@ -1,31 +1,48 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PLAYFOLD 고객 지원</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLAYFOLD 고객 지원</title><meta name="theme-color" content="#0b0e10">
 <style>
-:root{--bg:#fbfbf8;--fg:#1d2420;--mute:#5c6660;--line:#dfe3dc;--chip:#eef3ef}
-@media (prefers-color-scheme:dark){:root{--bg:#141816;--fg:#e8ece9;--mute:#9aa49e;--line:#2c3430;--chip:#1d2421}}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.75}
-.wrap{max-width:680px;margin:0 auto;padding:48px 16px 64px}
-h1{font-size:24px;margin:0 0 12px}h2{font-size:17px;margin:28px 0 8px}
-.mail{padding:14px 16px;background:var(--chip);border-radius:6px;font-weight:600;user-select:all}
-a{color:inherit}.back{font-size:13px;color:var(--mute)}
+/* 홈페이지 C 와 같은 색·글꼴·선으로 그린다. 글은 운영 중인 고객 지원 문서 그대로다 */
+@font-face{font-family:P;src:url(../pf-home/Pretendard-Medium.otf)}@font-face{font-family:P;src:url(../pf-home/Pretendard-Bold.otf);font-weight:700}
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{--teal:#61f5d5;margin:0;background:#0b0e10;color:#f7f8f7;font:16px P,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;letter-spacing:-.03em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{width:min(88%,860px);margin:auto}
+header{border-bottom:1px solid #ffffff1c}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+header a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700}
+header a:hover{color:var(--teal)}
+header img{display:block;width:160px;height:auto}
+main{padding:68px 0 100px}
+h1,h2,p,ul{margin:0}
+h1{font-size:clamp(36px,5vw,50px);line-height:1.15;letter-spacing:-.055em}
+h1+p{margin-top:22px}
+p,li{color:#c5cbcd;line-height:1.75}
+.mail{display:inline-flex;align-items:center;gap:14px;min-height:54px;margin-top:28px;padding:0 22px 0 24px;border-radius:12px;background:var(--teal);color:#121412;font-weight:700;transition:background .2s}
+.mail:hover{background:#b9fff2}
+.mail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-45deg)}
+h2{font-size:21px;letter-spacing:-.04em;margin:56px 0 14px}
+ul{list-style:none;padding:0;border-bottom:1px solid #ffffff1c}
+li{padding:17px 0;border-top:1px solid #ffffff1c}.nb{white-space:nowrap}
+footer{border-top:1px solid #ffffff1c;padding:26px 0 40px;font-size:13px;line-height:1.75;color:#98a2a5;letter-spacing:-.01em}
+footer p{color:inherit}
+@media(max-width:720px){.wrap{width:89%}header .wrap{height:64px}header img{width:132px}header a{font-size:14px}main{padding:42px 0 68px}h2{font-size:19px;margin-top:44px}.mail{min-height:50px;padding:0 18px 0 20px}}
 </style>
-</head>
-<body><div class="wrap">
-<a class="back" href="/">← PLAYFOLD</a>
+<body>
+<header><div class="wrap"><a href="../"><img src="../pf-home/logo-white.webp" width="2400" height="440" alt="PLAYFOLD"></a><a href="../">PLAYFOLD 홈</a></div></header>
+<main class="wrap">
 <h1>고객 지원</h1>
 <p>게임 이용 중 문제, 환불, 버그 제보, 그 밖의 문의는 아래 이메일로 보내 주세요. 영업일 기준 3일 안에 답변드립니다.</p>
-<p class="mail">support@play-fold.net</p>
-<h2>루키 그라운드</h2>
+<a class="mail" href="mailto:support@play-fold.net">support@play-fold.net <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<h2>문의 안내</h2>
 <ul>
-<li>진행 기록은 기기에만 저장됩니다. 앱을 삭제하면 기록도 함께 삭제되며 복구할 수 없습니다.</li>
-<li>앱 구매 환불은 구매한 스토어(App Store, Google Play)의 환불 절차를 따릅니다.</li>
+<li>앱 구매 환불은 구매한 스토어(App Store, <span class="nb">Google Play)의</span> 환불 절차를 따릅니다.</li>
 <li>버그를 알려 주실 때 기기 모델, 앱 버전, 상황을 함께 적어 주시면 빨리 고칠 수 있습니다.</li>
 </ul>
 <h2>English</h2>
-<p>For help, refunds, or bug reports, email support@play-fold.net. We reply within three business days. Refunds follow the policy of the store where you bought the app.</p>
-</div></body>
-</html>
+<p lang="en">For help, refunds, or bug reports, email support@play-fold.net. We reply within three business days. Refunds follow the policy of the store where you bought the app.</p>
+</main>
+<footer><div class="wrap"><p>© 2026 PLAYFOLD</p><p><span class="nb">상호 플레이폴드(PLAYFOLD)</span> · <span class="nb">대표자 김현수</span> · 주소 서울특별시 강서구 마곡중앙2로 15, 1층 103호 <span class="nb">B-18(마곡동)</span> · <span class="nb">전화 070-8098-2186</span> · <span class="nb">사업자등록번호 533-51-01156</span> · <span class="nb">통신판매업 신고 제2026-서울강서-3349호</span></p></div></footer>
+<script>
+// 파일로 바로 열면 폴더 주소로는 홈페이지가 열리지 않아 index.html 을 붙인다
+if(location.protocol==='file:')for(const a of document.querySelectorAll('a[href="../"]'))a.href='../index.html';
+</script>
+</body></html>
