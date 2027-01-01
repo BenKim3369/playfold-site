@@ -43,6 +43,23 @@
       }
     }
   }
+  // Existing placements use different source names. Preserve exact campaign and referrer.
+  const channel = params.get('utm_source');
+  const network = new Map([['fb','fb'],['facebook','fb'],['ig','ig'],['instagram','ig'],['meta','meta']]).get(channel);
+  if (network && medium === 'paid_social' && keys.every(key=>params.getAll(key).length<=1)) {
+    if (campaign === 'wolse_kr_android_original' && content === 'first_rent_15s') source='kr_first15_'+network;
+    if (campaign === 'wolse_kr_android_1230_p1' && network==='ig' && !content) source='kr_1230_ig';
+    if (source.startsWith('kr_first15_') || source==='kr_1230_ig') {
+      for (const link of document.querySelectorAll('[data-store-cta]')) {
+        const dest=new URL(link.href);
+        if(link.dataset.storeCta==='play_kr') dest.searchParams.set('referrer',new URLSearchParams({
+          utm_source:channel,utm_medium:medium,utm_campaign:campaign,utm_content:content||'landlord'
+        }).toString());
+        if(link.dataset.storeCta==='apple_kr') dest.search=new URLSearchParams({pt:'129480884',ct:source,mt:'8'});
+        link.href=dest.href;
+      }
+    }
+  }
   // Random for this page only: never placed in cookies or browser storage.
   const page=typeof crypto.randomUUID==='function' ? crypto.randomUUID() : (()=>{
     const bytes=crypto.getRandomValues(new Uint8Array(16)); bytes[6]=(bytes[6]&15)|64; bytes[8]=(bytes[8]&63)|128;
@@ -58,6 +75,8 @@
     sent.add(key);
     try {
       if (navigator.sendBeacon?.(endpoint,new Blob([body],{type:'text/plain;charset=UTF-8'}))) return;
+    } catch { }
+    try {
       fetch(endpoint,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=UTF-8'},mode:'cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{});
     } catch { }
   }

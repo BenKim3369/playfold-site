@@ -39,9 +39,9 @@ for(const [campaign,name,expected,medium='paid_social'] of cases){
 console.log('KR cases passed',cases.length);
 const js=(await readFile(new URL('../../jungso/index.html',import.meta.url),'utf8')).split('<script>')[1].split('</script>')[0];
 for(const name of ['money_a','endings_c','jungso_ios_money_a_261228','unknown','money_a&utm_content=ends']){
- const clicks={},events=[],store={href:'https://apps.apple.com/kr/app/id6845872540',addEventListener:(n,f)=>clicks[n]=f};
+ const clicks={},events=[],store={textContent:'',href:'https://apps.apple.com/kr/app/id6845872540',addEventListener:(n,f)=>clicks[n]=f};
  const hook={querySelector:()=>({textContent:'2'}),firstChild:{textContent:'1'}};
- vm.runInNewContext(js,{location:{search:'?metrics_test=1&utm_content='+name,hostname:'play-fold.net'},URLSearchParams,crypto:webcrypto,document:{visibilityState:'visible',querySelector:x=>x==='#store'?store:hook,addEventListener(){}},fetch:async(u,o)=>events.push(o.body)});
+ vm.runInNewContext(js,{window:{addEventListener(){}},navigator:{},URL,location:{search:'?metrics_test=1&utm_content='+name,hostname:'play-fold.net'},URLSearchParams,crypto:webcrypto,document:{visibilityState:'visible',querySelector:x=>x==='#store'?store:x==='#bottom'?{...store,addEventListener(){}}:hook,addEventListener(){}},fetch:async(u,o)=>events.push(o.body)});
  if(name==='unknown'||name.includes('&')){assert(!store.href.includes('?'));continue}
  assert.equal(new URL(store.href).searchParams.get('ct'),name);
  clicks.click({});clicks.click({});assert.equal(events.length,2);
